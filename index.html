@@ -1,1 +1,177 @@
-https://santhosh728.github.io/sandy/
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff4d88,#ff99bb);
+overflow:hidden;
+text-align:center;
+color:white;
+}
+
+.container{
+padding:40px 20px;
+position:relative;
+z-index:2;
+}
+
+img{
+width:220px;
+height:220px;
+border-radius:50%;
+border:6px solid white;
+object-fit:cover;
+box-shadow:0 0 25px white;
+margin-top:20px;
+}
+
+h1{
+font-size:45px;
+margin-top:20px;
+}
+
+p{
+font-size:20px;
+margin-top:15px;
+line-height:1.8;
+}
+
+button{
+margin-top:30px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff2d75;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#message{
+display:none;
+font-size:28px;
+margin-top:25px;
+color:#fff700;
+font-weight:bold;
+}
+
+#countdown{
+font-size:28px;
+margin-top:20px;
+color:white;
+font-weight:bold;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100vh);
+opacity:1;
+}
+100%{
+transform:translateY(100vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="photo.jpg" alt="Love">
+
+<h1>🎂 Happy Birthday ❤️</h1>
+
+<p>
+Happy Birthday My Love ❤️<br><br>
+
+Every moment with you is my favorite memory.<br>
+May your smile always shine brighter than the stars.<br>
+I promise to love you today, tomorrow and forever. 💖
+</p>
+
+<div id="countdown"></div>
+
+<button onclick="surprise()">Click Your Surprise 🎁</button>
+
+<div id="message">
+❤️ I LOVE YOU FOREVER ❤️<br>
+💍 You are My Everything 💕
+</div>
+
+<audio id="music" autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+function surprise(){
+document.getElementById("message").style.display="block";
+document.getElementById("music").play();
+}
+
+function heart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(20+Math.random()*20)+"px";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+}
+
+setInterval(heart,250);
+
+let birthday=new Date("August 15, 2026 00:00:00").getTime();
+
+setInterval(function(){
+
+let now=new Date().getTime();
+
+let distance=birthday-now;
+
+let d=Math.floor(distance/(1000*60*60*24));
+
+let h=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+let m=Math.floor((distance%(1000*60*60))/60000);
+
+let s=Math.floor((distance%(60000))/1000);
+
+document.getElementById("countdown").innerHTML=
+"⏳ "+d+" Days "+h+" Hours "+m+" Minutes "+s+" Seconds";
+
+},1000);
+
+</script>
+
+</body>
+</html>
